@@ -1,0 +1,344 @@
+/* === BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    color: #eee;
+    background: linear-gradient(to bottom, #000, #1a1a1a);
+}
+
+/* === HEADER === */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #111;
+    padding: 20px 0;
+    border-bottom: 2px solid crimson;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2em;
+    text-shadow: 0 0 10px crimson;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: crimson;
+}
+
+/* === INTRO SECTION === */
+.intro-wrapper {
+    display: flex;
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 25px crimson;
+}
+
+/* Ліва частина: 2/3 */
+.intro-content {
+    flex: 2;
+    position: relative;
+}
+
+.intro-content h2 {
+    color: crimson;
+    text-shadow: 0 0 10px crimson;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.intro-content p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* Права частина: 1/3 - декоративні картинки */
+.intro-sidebar {
+    flex: 1;
+    position: relative;
+    min-height: 500px;
+}
+
+.deco-img {
+    position: absolute;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.deco-img img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.deco-img-1 {
+    width: 200px;
+    height: 200px;
+    top: 50px;
+    left: 20px;
+    z-index: 1;
+}
+
+.deco-img-2 {
+    width: 200px;
+    height: 200px;
+    top: 80px;
+    left: 50px;
+    z-index: 2;
+}
+
+.deco-img-3 {
+    width: 200px;
+    height: 200px;
+    top: 110px;
+    left: 80px;
+    z-index: 3;
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .intro-wrapper {
+        flex-direction: column;
+    }
+    
+    .intro-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    
+    .deco-img {
+        min-width: 150px;
+    }
+}
+
+/* Зображення всередині тексту */
+.float-left {
+    float: left;
+    width: 200px;
+    margin: 10px 20px 10px 0;
+    border-radius: 10px;
+}
+
+.float-right {
+    float: right;
+    width: 200px;
+    margin: 10px 0 10px 20px;
+    border-radius: 10px;
+}
+
+.center-img {
+    display: block;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    clear: both;
+}
+
+/* Текстові підказки */
+.hint {
+    position: absolute;
+    background: #fffbe6;
+    color: #333;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    max-width: 200px;
+}
+
+.hint strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.hint-left {
+    top: 10px;
+    left: -250px;
+}
+
+.hint-center {
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff8dc;
+}
+
+.hint-bottom {
+    bottom: -100px;
+    left: 20px;
+}
+
+.hint-right {
+    top: 50px;
+    right: -280px;
+    max-width: 250px;
+}
+
+.hint-right p {
+    margin-top: 8px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+/* === FORMS === */
+.form-section {
+    background: rgba(0, 0, 0, 0.85);
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 60%;
+    box-shadow: 0 0 20px crimson;
+}
+
+.form-section h2 {
+    color: crimson;
+    text-align: center;
+    text-shadow: 0 0 10px crimson;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+}
+
+input,
+select,
+textarea {
+    padding: 10px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 5px;
+    background: #222;
+    color: #eee;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid crimson;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+button {
+    background: crimson;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: red;
+    transform: scale(1.05);
+}
+
+.cancel-btn {
+    background: #333;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 20px auto;
+    box-shadow: 0 0 15px crimson;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* === SOCIALS === */
+.socials {
+    text-align: center;
+    padding: 40px;
+}
+
+.circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 15px;
+    margin: 10px;
+    text-decoration: none;
+    transition: all 0.3s;
+    overflow: hidden;
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.insta {
+    background: #fff;
+    padding: 0;
+}
+
+.tiktok {
+    background: #fff;
+    padding: 0;
+}
+
+.circle:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(220, 20, 60, 0.4);
+}
+
+/* === FOOTER === */
+footer {
+    background: #000;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid crimson;
+}
